@@ -6,7 +6,7 @@ The four marketing PNGs live in [`src/assets/brand`](../src/assets/brand);
 
 | Shape        | Placement                                 | Generation prompt                           |
 | ------------ | ----------------------------------------- | ------------------------------------------- |
-| Washer       | Image cards and social image              | [Prompt](prompts/washer-optical.json)       |
+| Washer       | Image cards                               | [Prompt](prompts/washer-optical.json)       |
 | Split        | Fire card                                 | [Prompt](prompts/split-optical.json)        |
 | Open ring    | Slime card                                | [Prompt](prompts/open-ring-optical.json)    |
 | Asterisk     | Animated closing section above the footer | [Prompt](prompts/asterisk-optical.json)     |
@@ -41,12 +41,15 @@ governs placement and the stronger closing effect.
 
 ## Site-wide share card
 
-The maintainer approved the [1200×630 share card](../../../packages/site/public/share-card.png)
-on 2026-10-20 for #124. It combines the retained Washer, flat mark, local Cabinet
-Grotesk/General Sans fonts and existing homepage copy on the graphite background.
-The Frost rim is a real Chromium/WebGPU capture using `attachFrost`, with manual
-time `3.2`, intensity `0.85`, seed `182` and device pixel ratio `1`; no shader or
-source image was modified. The image is a static marketing asset, not a browser
-support claim. Rejected previews and capture scripts remain local.
+The maintainer approved the [1200×630 share card](../../../packages/site/public/share-card.webp)
+on 2026-11-14, replacing the Frost washer card approved on 2026-10-20 for #124. It sets
+the homepage headline in local Cabinet Grotesk with the flat mark, a General Sans
+footer and a warm floor glow on the graphite background.
+The Fire on the second headline line is a real Chromium/WebGPU capture of live text
+using `attachFire`, with manual time `2.1`, intensity `1`, seed `182`, `flameReach`
+`0.34` and device pixel ratio `1.5`, downscaled to 1200×630; no shader was modified.
+The file is lossy WebP (`cwebp -q 86 -m 6 -sharp_yuv -af`). The image is a static
+marketing asset, not a browser support claim. Rejected previews and capture scripts
+remain local.
 
-SHA-256: `d2cca42e5249afd696bc11c4ca41773460cfef0d403835f71340fd8b966d3f2a`.
+SHA-256: `b5de4d207fe41be048151d555547ccd70965977d0867ad270f7b5ade8f4feb91`.

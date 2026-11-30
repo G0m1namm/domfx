@@ -90,8 +90,8 @@ release issue. Package verification is covered in [RELEASING.md](../RELEASING.md
 Complete #140 after the authorized production deployment and live checks pass. Confirm
 HTTPS at `domfx.dev`, `index, follow` on EN/ES content, `Allow: /` in `/robots.txt`, and
 HTTP 200 for `/sitemap-index.xml`, `/sitemap-0.xml` and `/docs/sitemap-0.xml`. Canonicals
-and both child maps must use `https://domfx.dev`; `/share-card.png` must be the approved
-1200×630 Frost card. Verify `/llms.txt`, `/llms-full.txt` and the linked docs `.md` URLs.
+and both child maps must use `https://domfx.dev`; `/share-card.webp` must be the approved
+1200×630 Fire headline card. Verify `/llms.txt`, `/llms-full.txt` and the linked docs `.md` URLs.
 Use `pnpm site:verify https://domfx.dev` without `--indexable` for a prelaunch deployment.
 
 Using the maintainer's existing accounts and separately authorized ownership changes:

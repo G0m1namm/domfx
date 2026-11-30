@@ -84,14 +84,14 @@ function output(indexable = false) {
         'og:description': description,
         'og:url': `${site}${path}`,
         'og:type': path.startsWith('/docs/') ? 'article' : 'website',
-        'og:image': `${site}/share-card.png`,
+        'og:image': `${site}/share-card.webp`,
         'og:image:width': '1200',
         'og:image:height': '630',
         'og:image:alt': locale === 'es' ? 'efecto domfx' : 'domfx effect',
         'twitter:card': 'summary_large_image',
         'twitter:title': title,
         'twitter:description': description,
-        'twitter:image': `${site}/share-card.png`,
+        'twitter:image': `${site}/share-card.webp`,
         'twitter:image:alt': locale === 'es' ? 'efecto domfx' : 'domfx effect',
       };
       const graph = types.map((type) => ({
@@ -162,11 +162,12 @@ function output(indexable = false) {
       '<sitemapindex><sitemap><loc>https://example.com/sitemap-0.xml</loc></sitemap><sitemap><loc>https://example.com/docs/sitemap-0.xml</loc></sitemap></sitemapindex>',
     );
   }
-  const image = Buffer.alloc(24);
-  Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex').copy(image);
-  image.writeUInt32BE(1200, 16);
-  image.writeUInt32BE(630, 20);
-  files.set('/share-card.png', image);
+  const image = Buffer.alloc(30);
+  image.write('RIFF', 0, 'latin1');
+  image.write('WEBPVP8X', 8, 'latin1');
+  image.writeUIntLE(1199, 24, 3);
+  image.writeUIntLE(629, 27, 3);
+  files.set('/share-card.webp', image);
   return {
     files,
     options: {
@@ -290,8 +291,8 @@ test('rejects a missing Markdown copy linked by the docs HTML and llms index', a
 
 test('rejects an incorrectly sized share card', async () => {
   const { files, options } = output();
-  files.get('/share-card.png').writeUInt32BE(600, 16);
-  await assert.rejects(validateSiteOutput(options), /share-card.png: expected 1200/);
+  files.get('/share-card.webp').writeUIntLE(599, 24, 3);
+  await assert.rejects(validateSiteOutput(options), /share-card.webp: expected 1200/);
 });
 
 for (const indexable of [false, true]) {
@@ -326,8 +327,8 @@ for (const [name, path, before, after, expected] of [
   [
     'relative share URL',
     '/',
-    'name="og:image" content="https://example.com/share-card.png"',
-    'name="og:image" content="/share-card.png"',
+    'name="og:image" content="https://example.com/share-card.webp"',
+    'name="og:image" content="/share-card.webp"',
     /og:image/,
   ],
   [

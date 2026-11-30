@@ -15,7 +15,7 @@ test('marketing publishes consistent discovery metadata', async ({ request }, te
   expect(html).toContain('property="og:image:width" content="1200"');
   expect(html).toContain('property="og:image:height" content="630"');
   const origin = process.env.DOMFX_SITE_URL ?? 'http://127.0.0.1:4321';
-  expect(html).toContain(new URL('/share-card.png', origin).href);
+  expect(html).toContain(new URL('/share-card.webp', origin).href);
   const graphs = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)];
   expect(graphs).toHaveLength(1);
   const graph = JSON.parse(graphs[0][1]);

@@ -30,11 +30,11 @@ export function renderMetadata(page: PageMetadata, config: DiscoveryConfig): str
   const locale = localeFromPath(page.path);
   const english = escapeHtml(new URL(localePath(identity, 'en'), config.site).href);
   const spanish = escapeHtml(new URL(localePath(identity, 'es'), config.site).href);
-  const image = escapeHtml(new URL('/share-card.png', config.site).href);
+  const image = escapeHtml(new URL('/share-card.webp', config.site).href);
   const imageAlt = escapeHtml(
     locale === 'es'
-      ? 'domfx — Efectos para tu HTML. Arandela plateada con el efecto Frost.'
-      : 'domfx — Effects for your HTML. Optical silver washer with the Frost effect.',
+      ? 'domfx — Dale a tu HTML un borde expresivo. El titular lleva el efecto Fire.'
+      : 'domfx — Give your HTML an expressive edge. The headline wears the Fire effect.',
   );
   const graph = { '@context': 'https://schema.org', '@graph': page.structuredData };
   return (

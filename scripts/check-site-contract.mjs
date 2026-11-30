@@ -168,13 +168,13 @@ export async function validateSiteOutput({ read, paths, site, indexable }) {
       'og:description': description,
       'og:url': canonical,
       'og:type': path.startsWith('/docs/') ? 'article' : 'website',
-      'og:image': new URL('/share-card.png', site).href,
+      'og:image': new URL('/share-card.webp', site).href,
       'og:image:width': '1200',
       'og:image:height': '630',
       'twitter:card': 'summary_large_image',
       'twitter:title': title,
       'twitter:description': description,
-      'twitter:image': new URL('/share-card.png', site).href,
+      'twitter:image': new URL('/share-card.webp', site).href,
     })) {
       assert.equal(value(key), expected, `${path}: ${key}`);
     }
@@ -484,17 +484,9 @@ export async function validateSiteOutput({ read, paths, site, indexable }) {
       );
     }
   }
-  const image = await read('/share-card.png');
-  assert(
-    image &&
-      image.length >= 24 &&
-      image.subarray(0, 16).equals(Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex')),
-    '/share-card.png: expected PNG',
-  );
-  assert(
-    image.readUInt32BE(16) === 1200 && image.readUInt32BE(20) === 630,
-    '/share-card.png: expected 1200×630',
-  );
+  const size = webpSize(await read('/share-card.webp'));
+  assert(size, '/share-card.webp: expected WebP');
+  assert(size.width === 1200 && size.height === 630, '/share-card.webp: expected 1200×630');
   return { pages: contentPaths.length };
 }
 
@@ -561,4 +553,26 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   console.log(
     `Site discovery contract passed (${result.pages} pages; indexing ${indexable ? 'on' : 'off'}).`,
   );
+}
+
+/** Reads the canvas size from a lossy, lossless or extended WebP header. */
+function webpSize(image) {
+  if (!image || image.length < 30) {
+    return undefined;
+  }
+  if (image.toString('latin1', 0, 4) !== 'RIFF' || image.toString('latin1', 8, 12) !== 'WEBP') {
+    return undefined;
+  }
+  const chunk = image.toString('latin1', 12, 16);
+  if (chunk === 'VP8X') {
+    return { width: image.readUIntLE(24, 3) + 1, height: image.readUIntLE(27, 3) + 1 };
+  }
+  if (chunk === 'VP8 ' && image.readUIntBE(23, 3) === 0x9d012a) {
+    return { width: image.readUInt16LE(26) & 0x3fff, height: image.readUInt16LE(28) & 0x3fff };
+  }
+  if (chunk === 'VP8L' && image[20] === 0x2f) {
+    const bits = image.readUInt32LE(21);
+    return { width: (bits & 0x3fff) + 1, height: ((bits >>> 14) & 0x3fff) + 1 };
+  }
+  return undefined;
 }

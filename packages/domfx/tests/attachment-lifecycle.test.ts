@@ -248,3 +248,53 @@ test('a disposal callback failure still finishes disposal', async () => {
   assert.ok(fake.balanced());
   host.remove();
 });
+
+for (const dpr of [2, 3.5, 4]) {
+  test(`at DPR ${dpr} a large target captures within the pixel budget instead of failing`, async () => {
+    dom.setDevicePixelRatio(dpr);
+    try {
+      // 600×300 CSS px with 32px padding is 664×364: 966,784 px at DPR 2, over budget above.
+      const { host, target } = dom.mount(600, 300);
+      const fake = fakeAdapters();
+      const effect = attachFireWithAdapters(target, { host }, fake.adapters);
+      await effect.ready;
+
+      assert.equal(effect.lifecycle, 'active');
+      assert.equal(effect.reason, undefined);
+      const [request] = fake.state.captureRequests;
+      const density = request?.dpr ?? Number.NaN;
+      const padding = request?.paddingCss ?? Number.NaN;
+      const pixels =
+        Math.ceil((600 + padding * 2) * density) * Math.ceil((300 + padding * 2) * density);
+      assert.ok(pixels <= 1_000_000, `${pixels} capture pixels at density ${density}`);
+      if (dpr === 2) {
+        assert.equal(density, 2, 'a capture that fits keeps the screen density');
+      } else {
+        assert.ok(density >= 1 && density < dpr, `density ${density} is reduced, not below 1`);
+        assert.ok(pixels > 900_000, `density ${density} stays close to the budget`);
+      }
+      effect.dispose();
+      host.remove();
+    } finally {
+      dom.setDevicePixelRatio(1);
+    }
+  });
+}
+
+test('a target over budget even at density 1 still reports capture-budget', async () => {
+  dom.setDevicePixelRatio(4);
+  try {
+    const { host, target } = dom.mount(1200, 900);
+    const fake = fakeAdapters();
+    const effect = attachFireWithAdapters(target, { host }, fake.adapters);
+    await effect.ready.catch(() => {});
+    await settle();
+
+    assert.equal(effect.reason, 'capture-budget');
+    assert.equal(fake.state.captureRequests.length, 0, 'nothing is captured');
+    effect.dispose();
+    host.remove();
+  } finally {
+    dom.setDevicePixelRatio(1);
+  }
+});

@@ -430,6 +430,49 @@ test('@smoke back to top appears after scrolling and returns focus to the title'
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
 });
 
+const narrowDockPages = ['/docs/api/effects/fire/', '/docs/standalone/', '/docs/gsap/'];
+for (const [path, width] of narrowDockPages.flatMap((path) =>
+  [640, 375].map((w) => [path, w] as const),
+)) {
+  test(`${path} keeps back to top off the Dock at ${width}px`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 424 });
+    await page.goto(path);
+    const dock = page.locator('.control-box-dock').first();
+    const button = page.getByRole('link', { name: 'Back to top', exact: true });
+    const dockBottom = await dock.evaluate((node) => node.getBoundingClientRect().bottom + scrollY);
+    // Walk the Dock's bottom edge up past the fixed button's corner.
+    for (const lift of [0, 12, 24, 48, 72]) {
+      await page.evaluate((top) => scrollTo(0, top - innerHeight), dockBottom + lift);
+      await page.evaluate(
+        () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+      );
+      const covered = await dock.evaluate((node) => {
+        const corner = document.querySelector<HTMLElement>('[data-back-to-top]');
+        if (!corner?.checkVisibility({ visibilityProperty: true })) {
+          return [];
+        }
+        const box = corner.getBoundingClientRect();
+        return [...node.querySelectorAll<HTMLElement>('button, a, input, select')]
+          .filter((control) => control.checkVisibility())
+          .filter((control) => {
+            const own = control.getBoundingClientRect();
+            return (
+              own.left < box.right &&
+              box.left < own.right &&
+              own.top < box.bottom &&
+              box.top < own.bottom
+            );
+          })
+          .map((control) => control.getAttribute('aria-label') ?? control.textContent?.trim());
+      });
+      expect(covered, `lift ${lift}`).toEqual([]);
+    }
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await expect(button).toBeVisible();
+  });
+}
+
 const labPages = [
   { path: '/docs/standalone/', effect: 'Fire', text: true },
   { path: '/docs/api/effects/frost/', effect: 'Frost', text: false },

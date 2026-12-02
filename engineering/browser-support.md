@@ -87,6 +87,10 @@ by safaridriver in a visible window that inherited the site's zoom:
   (`packages/domfx/src/memory.ts`). The original content stayed usable. This first
   appeared at 175% (DPR 3.5). Playback, Pause/Resume and the GSAP acts were therefore
   not exercised at 200%. Tracked in [#252](https://github.com/G0m1namm/domfx/issues/252).
+  **Changed after this run:** a capture over the limit now drops to the highest
+  density that fits (never below 1) and draws softer at its CSS size. Verified in
+  Playwright Chromium at DPR 3.5 and 4 (the marketing Fire preview paints at 961×961
+  device px in a 374 CSS px box); Safari at 175% and 200% is not yet re-run.
 - **Overlap:** on docs pages, the fixed Back to top button covered the dock's last
   action (Copy code; Reverse on the GSAP lesson) when the dock sat at the bottom of
   the viewport. Scrolling further uncovers it. This depends on viewport width, not

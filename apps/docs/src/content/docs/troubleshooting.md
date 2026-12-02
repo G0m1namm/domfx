@@ -19,6 +19,9 @@ does not reject readiness; invalid options and target conflicts can throw synchr
   transparent space around them. A fully transparent target has no visible shape.
 - `capture-budget`, `target-budget`, `aggregate-budget`: reduce the captured size,
   device pixel ratio (DPR) or number of simultaneous effects. Dispose unused effects.
+  Browser page zoom raises the DPR; an effect that would pass 1,000,000 capture pixels
+  renders at a lower density instead, so it looks softer, and reports `capture-budget`
+  only when the target is too large even at 1 device pixel per CSS pixel.
 - `renderer-failed`, `device-lost`: inspect GPU/shader diagnostics. Explicit retry
   can attempt recreation; recovery is not guaranteed.
 

@@ -1,5 +1,25 @@
 import { EffectError } from './effect-error.js';
 
+const capturePixels = 1_000_000;
+
+/** The density to capture at: the screen's own while the padded capture fits the pixel
+ * budget, otherwise the highest lower density that fits, never below 1 (CSS px). Page
+ * zoom raises the screen density; the output is then drawn at its CSS size, softer.
+ * `pixelsAt` returns the padded capture's device pixels at a density.
+ */
+export function fitCaptureDensity(dpr: number, pixelsAt: (dpr: number) => number): number {
+  if (dpr <= 1 || pixelsAt(dpr) <= capturePixels) {
+    return dpr;
+  }
+  // Leave room for the captured box rounding differently from the measured one.
+  const target = capturePixels * 0.98;
+  let density = Math.max(1, dpr * Math.sqrt(target / pixelsAt(dpr)));
+  while (density > 1 && pixelsAt(density) > target) {
+    density = Math.max(1, density * 0.97);
+  }
+  return density;
+}
+
 /** Managed textures/buffers, CPU pixels and one estimated RGBA output surface.
  * Browser capture intermediates, swapchain multiplicity and driver overhead are excluded.
  */
@@ -8,7 +28,7 @@ export function estimateFrameMemory(width: number, height: number) {
     throw new Error('invalid-frame');
   }
   const pixels = width * height;
-  if (pixels > 1_000_000) {
+  if (pixels > capturePixels) {
     throw new EffectError('capture-budget');
   }
   return { managedBytes: pixels * 36 + 116, captureBytes: pixels * 4, outputBytes: pixels * 4 };

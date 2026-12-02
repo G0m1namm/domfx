@@ -319,8 +319,11 @@ Attachment admission reserves memory synchronously before capture starts. Limits
 1,000,000 padded capture pixels, 48,000,000 bytes steady per target, 88,000,000 bytes
 per target during replacement, and 144,000,000 bytes per Document (decimal MB).
 Reservations include other targets, pending captures/preparations and retained frames,
-including work still completing after disposal. No quality reduction or coverage crop
-is used to fit a budget. Pixel rejection reports `capture-budget`, per-target rejection
+including work still completing after disposal. When the padded capture exceeds the
+pixel limit at the page's device pixel ratio, for example under browser page zoom, the
+capture uses the highest lower density that fits, never below 1 (CSS pixels), and the
+output is drawn at its CSS size, softer. No coverage crop is used. A capture over the
+limit even at density 1 reports `capture-budget`, per-target rejection
 `target-budget`, and Document rejection `aggregate-budget`. Refresh budget failures
 reject the promise and leave the attachment unavailable with stale, hidden output.
 

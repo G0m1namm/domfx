@@ -24,6 +24,10 @@ los conflictos de objetivo pueden producir errores síncronos.
   forma visible.
 - `capture-budget`, `target-budget`, `aggregate-budget`: reduce el tamaño
   capturado, la densidad de píxeles del dispositivo (DPR) o el número de efectos simultáneos. Libera los efectos sin uso.
+  El zoom de página del navegador aumenta el DPR; un efecto que superaría 1.000.000 de
+  píxeles de captura se renderiza a menor densidad, con un aspecto más suave, y solo
+  informa `capture-budget` cuando el objetivo es demasiado grande incluso a 1 píxel de
+  dispositivo por píxel CSS.
 - `renderer-failed`, `device-lost`: inspecciona los diagnósticos de GPU y shader.
   Un reintento explícito vuelve a intentar configurar el efecto; la recuperación
   no está garantizada.

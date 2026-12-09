@@ -90,7 +90,9 @@ by safaridriver in a visible window that inherited the site's zoom:
   **Changed after this run:** a capture over the limit now drops to the highest
   density that fits (never below 1) and draws softer at its CSS size. Verified in
   Playwright Chromium at DPR 3.5 and 4 (the marketing Fire preview paints at 961×961
-  device px in a 374 CSS px box); Safari at 175% and 200% is not yet re-run.
+  device px in a 374 CSS px box). Re-run in Safari at 200% (DPR 4) on the marketing
+  Fire dialog: "Live preview · WebGPU", 961×961 device px in a 332 CSS px box, fire
+  drawn around the mark. Safari at 175% was not re-run separately.
 - **Overlap:** on docs pages, the fixed Back to top button covered the dock's last
   action (Copy code; Reverse on the GSAP lesson) when the dock sat at the bottom of
   the viewport. Scrolling further uncovers it. This depends on viewport width, not

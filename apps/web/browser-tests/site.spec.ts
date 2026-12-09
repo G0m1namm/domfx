@@ -1,4 +1,18 @@
 import { expect, test } from '@playwright/test';
+import sharp from 'sharp';
+
+// Chromium can recomposite a still page with one-level noise on a few pixels after
+// a visibility change, so a retained frame matches within that tolerance. A running
+// effect changes many pixels by far more.
+async function sameFrame(a: Buffer, b: Buffer) {
+  const [left, right] = await Promise.all(
+    [a, b].map((png) => sharp(png).raw().toBuffer({ resolveWithObject: true })),
+  );
+  if (left.info.width !== right.info.width || left.info.height !== right.info.height) {
+    return false;
+  }
+  return left.data.every((value, index) => Math.abs(value - right.data[index]) <= 2);
+}
 
 // Real browser/GPU checks of the production gallery's attachment ownership.
 test('visibility recovery replaces invalidated captures and preserves preview pause', async ({
@@ -38,7 +52,7 @@ test('visibility recovery replaces invalidated captures and preserves preview pa
     await expect
       .poll(async () => {
         const next = await page.locator('.dialog-stage').screenshot();
-        const unchanged = pausedFrame.equals(next);
+        const unchanged = await sameFrame(pausedFrame, next);
         pausedFrame = next;
         return unchanged;
       })
@@ -50,7 +64,7 @@ test('visibility recovery replaces invalidated captures and preserves preview pa
     await expect(page.locator('.dialog-stage canvas')).toHaveCount(1);
     await expect(page.getByRole('button', { name: 'Resume effect' })).toBeVisible();
     await expect
-      .poll(async () => pausedFrame.equals(await page.locator('.dialog-stage').screenshot()))
+      .poll(async () => sameFrame(pausedFrame, await page.locator('.dialog-stage').screenshot()))
       .toBe(true);
   } finally {
     releaseFonts();

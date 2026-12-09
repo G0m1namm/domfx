@@ -914,7 +914,7 @@ test('every website link resolves to a native route, anchor or documented reposi
       `${repo}/blob/main/LICENSE`,
       `${repo}/blob/main/SECURITY.md`,
       `${repo}/issues`,
-      `${repo}/blob/afcfd626eea273d7881048eb03b21973e10cce40/engineering/browser-support.md`,
+      `${repo}/blob/c605fbde7ce9c584b6ba06429279aab7fec8f2de/engineering/browser-support.md`,
     ].sort(),
   );
 });

@@ -12,21 +12,28 @@ coverage for every effect.
 
 ## Measured environments
 
-The **support record v1, dated 2026-09-16 UTC**, covers Chromium 153.0.8010.12
-and a narrower Chrome 152.0.7977.83 run on macOS 26.6.2, Apple M5 Pro, with
-native Metal WebGPU. It includes capture, placement, Fire rendering, original
-interaction and cleanup. Vite applications using packed standalone and GSAP
-packages also have recorded type, SSR-import and GPU checks.
+The **support record v2, dated 2026-12-09 UTC**, covers these runs on macOS
+26.6.2, Apple M5 Pro, with native Metal WebGPU:
+
+- **Chromium and Chrome:** Chromium 153.0.8010.12 and Chrome 152.0.7977.83 for
+  capture, placement, Fire rendering, original interaction and cleanup.
+- **Edge 157.0.4341.60:** the website, docs and rendering suites.
+- **Safari 26.6.2:** the Control box, tooltips, zoom, the GSAP lesson and keyboard
+  order at 100% page zoom, and the Control box layout and Fire at 200%.
+
+Vite applications using packed standalone and GSAP packages also have recorded
+type, SSR-import and GPU checks.
 
 These are tested environments, not minimum supported browser versions. See the
-[versioned support record](https://github.com/G0m1namm/domfx/blob/afcfd626eea273d7881048eb03b21973e10cce40/engineering/browser-support.md)
+[versioned support record](https://github.com/G0m1namm/domfx/blob/c605fbde7ce9c584b6ba06429279aab7fec8f2de/engineering/browser-support.md)
 for exact cases and measurements.
 
 ## Untested coverage
 
-Safari, Firefox, Edge, mobile devices, Windows/Linux GPUs, other macOS GPUs,
-fractional device pixel ratios, other bundlers and physical device loss lack
-qualifying coverage in that record. Untested does not mean incompatible.
+Chrome on Windows with an NVIDIA GPU, Firefox, Edge outside macOS, other GPUs,
+mobile devices, Linux, fractional device pixel ratios other than Safari's 200%
+zoom, other bundlers and physical device loss lack qualifying coverage in that
+record. Untested does not mean incompatible.
 
 Native input, focus, text selection and decorative canvas semantics have been
 checked. This is not an assistive-technology audit or a guarantee of frame rate,

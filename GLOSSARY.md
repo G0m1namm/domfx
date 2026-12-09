@@ -57,6 +57,14 @@ _Spanish_: Color de las puntas.
 _Avoid_: Permalink, share URL.
 _Spanish_: Enlace de ajustes.
 
+**Frozen API**: The public API and documented behavior that, from the first beta, change only to fix a defect in the contract.
+_Avoid_: Stable API (before `1.0.0`), locked API.
+_Spanish_: API congelada.
+
+**Support record**: A dated, versioned list of the browser runs actually recorded; support claims name only its runs.
+_Avoid_: Compatibility matrix, supported browsers.
+_Spanish_: Registro de compatibilidad.
+
 **Control box**: The compact dock that adjusts an effect preview, copies its code and creates its settings link.
 _Avoid_: Toolbar, settings panel.
 _Spanish_: Caja de controles.

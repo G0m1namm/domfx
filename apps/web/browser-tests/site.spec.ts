@@ -241,6 +241,33 @@ test('reduced motion synchronizes playback when a media getter precedes change d
   await expect(page.locator('.header-effect-host canvas')).toHaveCount(1);
 });
 
+// Page zoom raises the device pixel ratio; Safari at 175% and 200% reaches 3.5 and 4.
+for (const dpr of [3.5, 4]) {
+  test(`the Fire preview paints at DPR ${dpr} within the capture budget`, async ({
+    browser,
+    baseURL,
+  }) => {
+    const context = await browser.newContext({ baseURL, deviceScaleFactor: dpr });
+    try {
+      const page = await context.newPage();
+      await page.goto('/effects/');
+      await page.getByRole('button', { name: 'Try Fire', exact: true }).click();
+      await expect(page.locator('[data-preview-status]')).toContainText('Live preview');
+      const canvas = page.locator('.dialog-stage canvas');
+      await expect(canvas).toHaveCount(1);
+      const size = await canvas.evaluate((node: HTMLCanvasElement) => ({
+        pixels: node.width * node.height,
+        density: node.width / node.getBoundingClientRect().width,
+      }));
+      expect(size.pixels).toBeLessThanOrEqual(1_000_000);
+      expect(size.density).toBeGreaterThanOrEqual(1);
+      expect(size.density).toBeLessThan(dpr);
+    } finally {
+      await context.close();
+    }
+  });
+}
+
 for (const dpr of [1, 2]) {
   test(`preview zoom retains one layer and disposes on close at DPR ${dpr}`, async ({
     browser,

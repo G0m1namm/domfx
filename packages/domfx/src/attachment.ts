@@ -32,7 +32,7 @@ import {
   materialSupport,
   type MaterialExtent,
 } from './material-geometry.js';
-import { memoryFor } from './memory.js';
+import { fitCaptureDensity, memoryFor } from './memory.js';
 import { patternPadding, patternSupport, resolvePatternGeometry } from './pattern-geometry.js';
 import type {
   BrushFringeOptions,
@@ -349,10 +349,15 @@ export function attachWithAdapters(
         assertRelativeEffectSource(target);
       }
       const size = targetSize();
-      const padding = relative
-        ? relativePadding(size.width, size.height, view.devicePixelRatio)
-        : paddingCss;
-      const estimate = measureCapture(target, padding);
+      const paddingAt = (dpr: number) =>
+        relative ? relativePadding(size.width, size.height, dpr) : paddingCss;
+      const measureAt = (dpr: number) => measureCapture(target, paddingAt(dpr), dpr);
+      const dpr = fitCaptureDensity(view.devicePixelRatio, (density) => {
+        const { width, height } = measureAt(density);
+        return width * height;
+      });
+      const padding = paddingAt(dpr);
+      const estimate = measureAt(dpr);
       observedSize = targetSize();
       reserve(estimate.width, estimate.height);
       awaitingAssets = true;
@@ -361,6 +366,7 @@ export function attachWithAdapters(
           target,
           {
             paddingCss: padding,
+            dpr,
             resolvePadding: relative ? relativePadding : undefined,
           },
           reserve,

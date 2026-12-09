@@ -86,20 +86,26 @@ export function installDom() {
     return { configure() {}, unconfigure() {}, getCurrentTexture: () => ({}) };
   } as unknown as HTMLCanvasElement['getContext'];
 
-  /** A positioned host with one 7×5 target, laid out at the viewport origin. */
-  function mount() {
+  /** A positioned host with one target (7×5 by default), laid out at the viewport origin. */
+  function mount(width = 7, height = 5) {
     const host = document.createElement('div');
-    host.style.cssText = 'position:absolute;left:0;top:0;width:40px;height:40px';
+    const side = Math.max(40, width, height);
+    host.style.cssText = `position:absolute;left:0;top:0;width:${side}px;height:${side}px`;
     const target = document.createElement('div');
-    target.style.cssText = 'width:7px;height:5px';
+    target.style.cssText = `width:${width}px;height:${height}px`;
     host.append(target);
     document.body.append(host);
-    rects.set(host, new view.DOMRect(0, 0, 40, 40));
-    rects.set(target, new view.DOMRect(0, 0, 7, 5));
+    rects.set(host, new view.DOMRect(0, 0, side, side));
+    rects.set(target, new view.DOMRect(0, 0, width, height));
     return { host, target };
   }
 
-  return { document, mount, close: () => happyWindow.happyDOM.close() };
+  /** Page zoom and screen density both surface as `devicePixelRatio`. */
+  function setDevicePixelRatio(dpr: number) {
+    Object.defineProperty(view, 'devicePixelRatio', { value: dpr, configurable: true });
+  }
+
+  return { document, mount, setDevicePixelRatio, close: () => happyWindow.happyDOM.close() };
 }
 
 export type Stage = 'setup' | 'capture' | 'prepare' | 'paint';
@@ -118,6 +124,8 @@ export function fakeAdapters() {
     failAt: undefined as Stage | undefined,
     failure: new Error('adapter failure') as unknown,
     captures: 0,
+    /** Density and padding each capture was asked for. */
+    captureRequests: [] as { dpr?: number; paddingCss?: number }[],
     releases: 0,
     renderers: 0,
     rendererDestroys: 0,
@@ -131,7 +139,8 @@ export function fakeAdapters() {
   };
 
   const adapters: AttachmentAdapters = {
-    async capture() {
+    async capture(_target, options) {
+      state.captureRequests.push({ dpr: options?.dpr, paddingCss: options?.paddingCss });
       state.captureStarted.resolve();
       await state.captureGate?.promise;
       if (state.failAt === 'capture') {

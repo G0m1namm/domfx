@@ -4,8 +4,11 @@ import { relativeSourceGuardCss } from './effect-paint.js';
 import { estimateFrameMemory } from './memory.js';
 import { scaleToViewport } from './placement.js';
 
-export function measureCapture(element: Element, padding = 32) {
-  const dpr = element.ownerDocument.defaultView!.devicePixelRatio;
+export function measureCapture(
+  element: Element,
+  padding = 32,
+  dpr = element.ownerDocument.defaultView!.devicePixelRatio,
+) {
   const scale = scaleToViewport(element);
   const rect = element.getBoundingClientRect();
   return {

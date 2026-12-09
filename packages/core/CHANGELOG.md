@@ -1,5 +1,21 @@
 # @domfx/core
 
+## 1.0.0-beta.0
+
+### Major Changes
+
+- First beta. The public API is frozen: during beta it changes only to fix a defect in the contract, as described on the Upgrading page. `@domfx/browser/experimental` stays unstable and can change in any release.
+
+### Minor Changes
+
+- 6a08b07: Move `captureElement` and `CaptureFrame` to `@domfx/browser/experimental`, which is unstable and can change in any release. `@domfx/core` no longer exports `CaptureFrame` or `classifyAlpha`, and now has no runtime exports. `CaptureError` and `CaptureErrorCode` stay in the main `@domfx/browser` entry.
+- 7986000: Remove the `'ambient'` clock spelling and Fire's `flameHeight`. Use `clock: 'auto'` for identical timing. Omit `flameHeight` for the Default appearance, or use `flameReach` to size flames relative to the target; custom pixel-sized flames are no longer possible. The old values now throw `invalid-clock-mode` and `invalid-fire-parameter`. Fire with nothing set renders exactly as before.
+
+### Patch Changes
+
+- c097156: All public `@domfx` packages now share one version, so use the same version of every `@domfx` package. `@domfx/core` is installed automatically and no longer appears in the install steps. All three packages set `"sideEffects": false`, so bundlers can drop unused modules.
+- 40c114e: Link package installation instructions to the verified quickstart so release-specific version pins stay current in one guide.
+
 ## 0.1.0-alpha.2
 
 ### Patch Changes

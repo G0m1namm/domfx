@@ -13,8 +13,11 @@ Repository visibility and npm publication are separate maintainer actions.
 - All public `@domfx/*` packages share one version through a Changesets `fixed` group,
   which future bindings join. A package can get a new version with no changes of its own.
   The workspace root and apps stay private; website deployments are separate.
-- The first candidate is `0.1.0-alpha.0` for all three libraries. Remain in Changesets
-  `alpha` prerelease mode; subsequent candidate changes require a deliberate bump.
+- The first candidate was `0.1.0-alpha.0` for all three libraries. Since `1.0.0-beta.0`,
+  Changesets stays in `beta` prerelease mode; subsequent candidate changes require a
+  deliberate bump. Changesets numbers a new prerelease tag from the previous one
+  (`alpha.2` became `beta.3`), so the first beta's version was set to `beta.0` by hand
+  in each manifest and changelog; the release preflight accepts that step.
 - Before the first public release, switch to SemVer: patch for compatible fixes, minor for compatible additions, major
   for breaking changes. During `0.x`, use minor for breaking changes and call them
   out explicitly; do not hide breaking changes in patches.

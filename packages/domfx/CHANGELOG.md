@@ -1,5 +1,33 @@
 # @domfx/browser
 
+## 1.0.0-beta.0
+
+### Major Changes
+
+- First beta. The public API is frozen: during beta it changes only to fix a defect in the contract, as described on the Upgrading page. `@domfx/browser/experimental` stays unstable and can change in any release.
+
+### Minor Changes
+
+- 6a08b07: Move `captureElement` and `CaptureFrame` to `@domfx/browser/experimental`, which is unstable and can change in any release. `@domfx/core` no longer exports `CaptureFrame` or `classifyAlpha`, and now has no runtime exports. `CaptureError` and `CaptureErrorCode` stay in the main `@domfx/browser` entry.
+- 7986000: Remove the `'ambient'` clock spelling and Fire's `flameHeight`. Use `clock: 'auto'` for identical timing. Omit `flameHeight` for the Default appearance, or use `flameReach` to size flames relative to the target; custom pixel-sized flames are no longer possible. The old values now throw `invalid-clock-mode` and `invalid-fire-parameter`. Fire with nothing set renders exactly as before.
+
+### Patch Changes
+
+- b21b600: Electricity with `contourSpread` now fills the space between the target's edge and its hot strand, so a zoomed or scaled target no longer shows a thin dark seam around its sharp edge. Electricity's default pixels are unchanged.
+- b21b600: Fire now stays solid up to the target's top and side edges, so a zoomed or scaled target no longer shows a thin see-through seam between its flames and its sharp edge.
+- b21b600: Add writable `rootColor` and `tipColor` to Fire, exclusive with `color`, with embers following the Tip color. Colors blend in gamma-encoded sRGB, so complementary pairs pass through gray at their midpoint. Fire without either color renders exactly as before.
+- ce4f2f0: The published manifests gain test-only `scripts` and `devDependencies`. There is no change to behavior or exports.
+- 0e2c5c4: Fix Safari drawing effect output at half size on high-density displays when the target is positioned.
+- c097156: All public `@domfx` packages now share one version, so use the same version of every `@domfx` package. `@domfx/core` is installed automatically and no longer appears in the install steps. All three packages set `"sideEffects": false`, so bundlers can drop unused modules.
+- 40c114e: Link package installation instructions to the verified quickstart so release-specific version pins stay current in one guide.
+- ea660f5: Effects keep painting under browser page zoom. When a capture would pass 1,000,000 device pixels at the page's device pixel ratio, it now uses the highest lower density that fits, never below 1, and draws softer at its CSS size. `capture-budget` is reported only for a target too large even at density 1.
+- Updated dependencies
+- Updated dependencies [6a08b07]
+- Updated dependencies [7986000]
+- Updated dependencies [c097156]
+- Updated dependencies [40c114e]
+  - @domfx/core@1.0.0-beta.0
+
 ## 0.1.0-alpha.2
 
 ### Minor Changes

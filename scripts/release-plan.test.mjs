@@ -320,7 +320,7 @@ test('local PR preflight blocks changed packed contents omitted from the release
   assert.doesNotThrow(() => releasePlanPreflight(root, 'origin/main', { artifactCheck: () => {} }));
 });
 
-test('local PR preflight accepts consumed alpha metadata but rejects unplanned package changes', (t) => {
+test('local PR preflight accepts consumed prerelease metadata but rejects unplanned package changes', (t) => {
   const { root, write } = workspace(t);
   const manifestPath = 'packages/core/package.json';
   const manifest = { ...readJson(join(root, manifestPath)), version: '0.1.0-alpha.1' };
@@ -371,6 +371,20 @@ test('local PR preflight accepts consumed alpha metadata but rejects unplanned p
   assert.throws(preflight, /@domfx\/core/);
   write(manifestPath, JSON.stringify({ ...manifest, version: '0.1.0-alpha.2' }));
   write('packages/core/CHANGELOG.md', '# @domfx/core\n\n## 0.1.0-alpha.1\n');
+  assert.throws(preflight, /@domfx\/core/);
+  const graduate = (version) => {
+    write(manifestPath, JSON.stringify({ ...manifest, version }));
+    write('packages/core/CHANGELOG.md', `# @domfx/core\n\n## ${version}\n\n## 0.1.0-alpha.1\n`);
+  };
+  graduate('1.0.0-beta.0');
+  assert.doesNotThrow(preflight);
+  graduate('0.1.0-beta.0');
+  assert.doesNotThrow(preflight);
+  graduate('1.0.0-beta.1');
+  assert.throws(preflight, /@domfx\/core/);
+  graduate('1.0.0');
+  assert.throws(preflight, /@domfx\/core/);
+  graduate('0.0.9-beta.0');
   assert.throws(preflight, /@domfx\/core/);
 });
 

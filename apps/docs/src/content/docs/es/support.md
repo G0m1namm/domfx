@@ -14,25 +14,34 @@ cobertura visual o de rendimiento para todos los efectos.
 
 ## Entornos medidos
 
-El **registro de compatibilidad v1, del 2026-09-16 UTC**, cubre Chromium
-153.0.8010.12 y una prueba más limitada de Chrome 152.0.7977.83 en macOS 26.6.2,
-Apple M5 Pro, con WebGPU nativo mediante Metal. Incluye captura, colocación,
-renderizado de Fire, interacción original y liberación de recursos. También hay
-pruebas de tipos, importaciones SSR y GPU en aplicaciones Vite con los paquetes
-de uso independiente y GSAP instalados desde archivos tar.
+El **registro de compatibilidad v2, del 2026-12-09 UTC**, cubre estas pruebas en
+macOS 26.6.2, Apple M5 Pro, con WebGPU nativo mediante Metal:
+
+- **Chromium y Chrome:** Chromium 153.0.8010.12 y Chrome 152.0.7977.83 para
+  captura, colocación, renderizado de Fire, interacción original y liberación de
+  recursos.
+- **Edge 157.0.4341.60:** las suites del sitio web, la documentación y el
+  renderizado.
+- **Safari 26.6.2:** la caja de controles, los tooltips, el zoom, la lección de
+  GSAP y el orden del teclado con zoom de página al 100 %, y la disposición de la
+  caja de controles y Fire al 200 %.
+
+También hay pruebas de tipos, importaciones SSR y GPU en aplicaciones Vite con los
+paquetes de uso independiente y GSAP instalados desde archivos tar.
 
 Son entornos probados, no versiones mínimas compatibles. Consulta el
-[registro versionado](https://github.com/G0m1namm/domfx/blob/afcfd626eea273d7881048eb03b21973e10cce40/engineering/browser-support.md)
+[registro versionado](https://github.com/G0m1namm/domfx/blob/c605fbde7ce9c584b6ba06429279aab7fec8f2de/engineering/browser-support.md)
 para ver los casos y las mediciones exactos.
 
 <span id="untested-coverage"></span>
 
 ## Cobertura sin probar
 
-Ese registro no ofrece cobertura suficiente de Safari, Firefox, Edge, dispositivos
-móviles, GPU de Windows/Linux, otras GPU de macOS, densidades de píxeles
-fraccionarias, otros empaquetadores ni pérdida física del dispositivo.
-Sin probar no significa incompatible.
+Ese registro no ofrece cobertura suficiente de Chrome en Windows con GPU NVIDIA,
+Firefox, Edge fuera de macOS, otras GPU, dispositivos móviles, Linux, densidades
+de píxeles fraccionarias distintas del zoom al 200 % de Safari, otros
+empaquetadores ni pérdida física del dispositivo. Sin probar no significa
+incompatible.
 
 Se han comprobado los controles nativos, el foco, la selección de texto y la
 semántica del canvas decorativo. No es una auditoría de tecnologías de asistencia

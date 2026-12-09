@@ -80,9 +80,9 @@ export async function createPlacementFixture(clock: ClockMode, scrolling = false
     target,
     { host, clock, time: 2.75, seed: 314 },
     {
-      capture: async () => {
+      capture: async (element, options) => {
         captures += 1;
-        const frame = await captureElement(target);
+        const frame = await captureElement(element, options);
         captureSize = { width: frame.width, height: frame.height };
         points = markers.map((_, channel) => {
           let weight = 0;

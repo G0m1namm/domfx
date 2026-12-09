@@ -59,9 +59,9 @@ export function createMotionFixture(
     target,
     { host, motion, clock: 'auto', time: 7, seed: 314, ...options },
     {
-      capture: async () => {
+      capture: async (element, options) => {
         stats.captures += 1;
-        const frame = await captureElement(target);
+        const frame = await captureElement(element, options);
         await wait('capture');
         return {
           ...frame,

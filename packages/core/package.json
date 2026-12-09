@@ -1,6 +1,6 @@
 {
   "name": "@domfx/core",
-  "version": "0.1.0-alpha.2",
+  "version": "1.0.0-beta.0",
   "description": "DOM-independent domfx effect handle contracts.",
   "license": "MIT",
   "repository": {

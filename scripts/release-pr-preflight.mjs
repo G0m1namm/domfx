@@ -56,7 +56,29 @@ function changedPublishablePackages(root, base) {
   return packages;
 }
 
-function preparedAlphaRelease(root, base, directory, files) {
+const prereleasePattern = /^(\d+)\.(\d+)\.(\d+)-([a-z]+)\.(\d+)$/;
+
+/**
+ * The next prerelease after `from`: the same base and tag with the number raised by one,
+ * or a higher base or later tag starting at 0, such as `0.1.0-alpha.2` → `1.0.0-beta.0`.
+ */
+function nextPrerelease(from, to) {
+  const previous = from.match(prereleasePattern);
+  const next = to.match(prereleasePattern);
+  if (!previous || !next) {
+    return false;
+  }
+  const order = [1, 2, 3]
+    .map((index) => Number(next[index]) - Number(previous[index]))
+    .find((difference) => difference !== 0);
+  if (order === undefined && next[4] === previous[4]) {
+    return Number(next[5]) === Number(previous[5]) + 1;
+  }
+  const later = order === undefined ? next[4] > previous[4] : order > 0;
+  return later && Number(next[5]) === 0;
+}
+
+function preparedRelease(root, base, directory, files) {
   const manifestPath = `${directory}/package.json`;
   const changelogPath = `${directory}/CHANGELOG.md`;
   if (files.length !== 2 || !files.includes(manifestPath) || !files.includes(changelogPath)) {
@@ -64,10 +86,7 @@ function preparedAlphaRelease(root, base, directory, files) {
   }
   const previous = JSON.parse(git(root, ['show', `${base}:${manifestPath}`]));
   const current = JSON.parse(readFileSync(join(root, manifestPath), 'utf8'));
-  const alpha = /^(\d+\.\d+\.\d+)-alpha\.(\d+)$/;
-  const from = previous.version.match(alpha);
-  const to = current.version.match(alpha);
-  if (!from || !to || from[1] !== to[1] || Number(to[2]) !== Number(from[2]) + 1) {
+  if (!nextPrerelease(previous.version, current.version)) {
     return false;
   }
   const changelog = readFileSync(join(root, changelogPath), 'utf8');
@@ -87,7 +106,7 @@ export function releasePlanPreflight(root = '.', base, options = {}) {
   const changedPackages = changedPublishablePackages(root, base);
   const preparedReleases = Object.entries(releaseLibraries)
     .filter(([directory, name]) =>
-      preparedAlphaRelease(root, base, directory, changedPackages.get(name)),
+      preparedRelease(root, base, directory, changedPackages.get(name)),
     )
     .map(([, name]) => name);
   const prepared = new Set(preparedReleases);
@@ -108,6 +127,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   assert.ok(process.argv[3], 'usage: release-pr-preflight.mjs --base <base-ref>');
   const plan = releasePlanPreflight('.', process.argv[3]);
   console.log(
-    `Release PR preflight passed for ${process.argv[3]}; ${plan.releases.filter(({ type }) => type !== 'none').length} pending package releases; ${plan.preparedReleases.length} prepared alpha packages.`,
+    `Release PR preflight passed for ${process.argv[3]}; ${plan.releases.filter(({ type }) => type !== 'none').length} pending package releases; ${plan.preparedReleases.length} prepared packages.`,
   );
 }

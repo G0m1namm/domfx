@@ -1,5 +1,28 @@
 # @domfx/gsap
 
+## 1.0.0-beta.0
+
+### Major Changes
+
+- First beta. The public API is frozen: during beta it changes only to fix a defect in the contract, as described on the Upgrading page. `@domfx/browser/experimental` stays unstable and can change in any release.
+
+### Minor Changes
+
+- 01bc9b8: Remove `bindFire`, `bindFireAsync`, `FireBindingOptions`, `FireBinding` and `AsyncFireBinding`. Use `bindEffect`, `bindEffectAsync`, `EffectBindingOptions`, `EffectBinding` and `AsyncEffectBinding`. Behavior does not change.
+
+### Patch Changes
+
+- 47096fb: Load GSAP's types from the package declarations, so a TypeScript project that imports only types from `@domfx/gsap` compiles with `skipLibCheck` off.
+- ce4f2f0: The published manifests gain test-only `scripts` and `devDependencies`. There is no change to behavior or exports.
+- c097156: All public `@domfx` packages now share one version, so use the same version of every `@domfx` package. `@domfx/core` is installed automatically and no longer appears in the install steps. All three packages set `"sideEffects": false`, so bundlers can drop unused modules.
+- 40c114e: Link package installation instructions to the verified quickstart so release-specific version pins stay current in one guide.
+- Updated dependencies
+- Updated dependencies [6a08b07]
+- Updated dependencies [7986000]
+- Updated dependencies [c097156]
+- Updated dependencies [40c114e]
+  - @domfx/core@1.0.0-beta.0
+
 ## 0.1.0-alpha.2
 
 ### Patch Changes

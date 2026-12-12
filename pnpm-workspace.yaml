@@ -48,15 +48,22 @@ minimumReleaseAgeExclude:
   - '@oxlint/binding-win32-x64-msvc@1.82.0'
   - oxfmt@0.67.0
   - oxlint@1.82.0
+  - minimatch@11.0.12
 
 patchedDependencies:
   '@typegpu/sdf@0.12.0': patches/@typegpu__sdf@0.12.0.patch
 
 overrides:
-  'astro@7.3.3>http-cache-semantics': 4.3.0
+  'astro@7.4.14>http-cache-semantics': 4.3.0
   # Security fixes in the release tooling and Starlight's code-block renderer.
   '@changesets/cli@3.0.2>launch-editor': 2.14.2
   '@astrojs/starlight@0.42.6>astro-expressive-code': 0.44.3
   smol-toml: 1.9.0
   source-map-js: 1.2.2
   'launch-editor>shell-quote': 1.11.0
+  # Audit fixes in site-build and dev tooling; none reach the published packages.
+  'unifont>undici': 8.14.1
+  'ajv>fast-uri': 3.1.9
+  '@microsoft/api-extractor>minimatch': 11.0.12
+  'happy-dom>ws': 8.23.1
+  '@astrojs/sitemap>zod': 4.6.7

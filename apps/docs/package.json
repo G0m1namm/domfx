@@ -18,7 +18,7 @@
     "@astrojs/starlight": "0.42.6",
     "@domfx/browser": "workspace:*",
     "@domfx/site": "workspace:*",
-    "astro": "7.3.3",
+    "astro": "7.4.14",
     "gsap": "3.15.0",
     "hast-util-select": "6.0.4",
     "rehype-parse": "9.0.1",

@@ -97,8 +97,8 @@ test('tiny reach, allocation rejection and distant overflow preserve cleanup', a
     const paintReason = paintOverflow.reason;
     paintOverflow.dispose();
     painted.remove();
-    target.style.width = '400px';
-    target.style.height = '400px';
+    target.style.width = '1000px';
+    target.style.height = '1000px';
     const rejected = [];
     for (const flameReach of [0.2, Number.MAX_VALUE]) {
       const effect = window.manual.attach(target, { host, flameReach });

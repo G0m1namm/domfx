@@ -189,13 +189,23 @@ export async function verifyMemory() {
       check(ledger.bytes === baseline, `${transition} late capture releases once`);
     }
 
+    // Over the boundary at native density, the capture drops toward density 1.
     targets[0].style.width = '437px';
+    const reduced = attachFire(targets[0], { host });
+    await reduced.ready;
+    check(
+      reduced.lifecycle === 'active',
+      'over native-density boundary captures at a lower density',
+    );
+    reduced.dispose();
+    check(ledger.bytes === baseline, 'lower-density capture releases its reservation');
+    targets[0].style.cssText = 'width:1000px;height:1000px;background:white';
     const oversized = attachFire(targets[0], { host });
     effects.push(oversized);
     await oversized.ready;
     check(
       oversized.reason === 'capture-budget' && ledger.bytes === baseline,
-      'over pixel boundary allocates no reservation',
+      'over the boundary at density 1 allocates no reservation',
     );
     return {
       checks,

@@ -229,9 +229,10 @@ test('Default appearance reserves padding through refresh and capture admission'
       refreshPreservesFrame: host.querySelector('canvas')?.toDataURL() === original,
     };
     effect.dispose();
-    // Padding must count toward the existing one-million-pixel gate.
-    target.style.width = '500px';
-    target.style.height = '500px';
+    // Padding counts toward the one-million-pixel gate, which a capture over it at
+    // native density meets by dropping toward density 1; this one is over even there.
+    target.style.width = '1000px';
+    target.style.height = '1000px';
     const oversized = window.manual.attach(target, { host });
     await oversized.ready;
     const reason = oversized.reason;
@@ -497,8 +498,8 @@ for (const mode of [
       await page.route('**/manual.html', async (route) => {
         const response = await route.fetch();
         const body = (await response.text())
-          .replace(/width:\s*160px/g, 'width:600px')
-          .replace(/height:\s*64px/g, 'height:600px');
+          .replace(/width:\s*160px/g, 'width:1000px')
+          .replace(/height:\s*64px/g, 'height:1000px');
         await route.fulfill({ response, body });
       });
     }

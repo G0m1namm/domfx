@@ -92,9 +92,9 @@ function raceTarget(target: HTMLElement, host: HTMLElement, seed: number) {
     target,
     { host, seed, time: 2 },
     {
-      capture: async () => {
+      capture: async (element, options) => {
         const current = gate;
-        const captured = await captureElement(target);
+        const captured = await captureElement(element, options);
         counts.captures += 1;
         let released = false;
         const result = {

@@ -112,8 +112,8 @@ for (const kind of ['electricity', 'kinetic'] as const) {
         tiny.push(effect.lifecycle);
         effect.dispose();
       }
-      target.style.width = '400px';
-      target.style.height = '400px';
+      target.style.width = '1000px';
+      target.style.height = '1000px';
       const failures = [];
       for (const value of [0.2, Number.MAX_VALUE]) {
         const effect = attach(target, { host, [key]: value });

@@ -73,9 +73,11 @@ export async function verifyRetryConditions() {
     await recover();
 
     target.style.width = '3000px';
+    target.style.height = '3000px';
     await effect.retry();
     check(effect.reason === 'capture-budget', 'capture budget is rechecked');
     target.style.width = '24px';
+    target.style.height = '24px';
     fillBudget();
     await effect.retry();
     check(effect.reason === 'aggregate-budget', 'aggregate budget is rechecked');
@@ -169,7 +171,7 @@ export async function verifyRetryConditions() {
   check(disposals === 1, 'disposal subscription runs once');
   check(memory.bytes === baseline, 'all retry reservations released');
   check(f.stats.services === f.stats.serviceDestroys, 'all retry services released');
-  check(f.stats.releases === f.stats.captures - 1, 'successful capture frames released once');
+  check(f.stats.releases === f.stats.captures - 1, 'successful capture frames released once ');
   check(f.stats.destroys === f.stats.preparations, 'prepared frames released once');
   return checks;
 }

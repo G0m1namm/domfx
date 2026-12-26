@@ -5,7 +5,7 @@ Experimental DOM capture and internal TypeGPU renderer for domfx.
 See the [consumer quickstart](https://github.com/G0m1namm/domfx/blob/main/QUICKSTART.md)
 for npm installation and a tested standalone/GSAP walkthrough.
 
-Use the quickstart’s pinned versions to install the experimental alpha.
+Use the quickstart’s pinned versions to install the beta.
 `@domfx/browser/experimental` is unstable and can change in any release.
 It exists for regression fixtures and local diagnostics.
 See the [browser support record](https://github.com/G0m1namm/domfx/blob/main/engineering/browser-support.md)

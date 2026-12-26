@@ -1,15 +1,17 @@
 ---
 title: "Installation"
-description: "Install the experimental alpha from npm."
+description: "Install the beta from npm."
 ---
 
 Use Node 22.22.3, pnpm 11.5.0 and a [WebGPU-capable browser](/docs/support).
-This walkthrough creates a small Vite app with the experimental
-`%DOMFX_BROWSER_VERSION%` release. The API may change.
+This walkthrough creates a small Vite app with `%DOMFX_BROWSER_VERSION%`.
+The public API is frozen: during beta it changes only to fix a defect in the
+contract. See [Upgrading](/docs/upgrading).
 
 <span id="build-verified-artifacts"></span>
+<span id="install-the-alpha"></span>
 
-## Install the alpha
+## Install domfx
 
 In an existing app:
 
@@ -18,7 +20,7 @@ In an existing app:
 ```
 
 Core is installed automatically. GSAP is optional. Use the same version of every
-`@domfx` package, pin exact versions and keep your lockfile; the API is experimental even when npm's `latest` tag points to it.
+`@domfx` package, pin exact versions and keep your lockfile.
 
 ## Create your preview app
 

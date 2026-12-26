@@ -7,7 +7,7 @@ domfx añade efectos con GPU al borde de la forma visible de un elemento del DOM
 sigue siendo seleccionable, los botones conservan sus controladores de eventos y los enlaces
 siguen funcionando. El efecto se dibuja en un canvas separado junto al contenido original.
 
-> domfx es experimental. La versión `%DOMFX_BROWSER_VERSION%` está disponible en npm.
+> `%DOMFX_BROWSER_VERSION%` está en npm. La API pública está congelada: durante la beta solo cambia para corregir un defecto del contrato. Consulta [Actualización](/docs/es/upgrading).
 > Comienza con la [guía de instalación](/docs/es/installation).
 
 <span id="start-with-your-element"></span>
@@ -26,7 +26,7 @@ para crear una aplicación completa: un botón con llamas y un contador de clics
 ## Comienza con GSAP
 
 Si ya usas GSAP, sigue la [guía completa de GSAP](/docs/es/gsap): aplica un efecto
-al mismo botón, anímalo con tu propia línea de tiempo, avanza o retrocede y libera los recursos. Primero [instala la versión alfa](/docs/es/installation).
+al mismo botón, anímalo con tu propia línea de tiempo, avanza o retrocede y libera los recursos. Primero [instala domfx](/docs/es/installation).
 
 <span id="control-animation"></span>
 

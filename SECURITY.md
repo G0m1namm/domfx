@@ -1,7 +1,7 @@
 # Security
 
-domfx is experimental and has no supported stable releases yet. Reports against
-`0.1.0-alpha.0` and the current `main` branch are welcome; no response-time guarantee is offered.
+domfx is in beta and has no stable release yet. Reports against
+`1.0.0-beta.0` and the current `main` branch are welcome; no response-time guarantee is offered.
 
 Email [coste200910@gmail.com](mailto:coste200910@gmail.com) privately with the
 affected commit, impact and minimal reproduction. Do not post vulnerabilities,

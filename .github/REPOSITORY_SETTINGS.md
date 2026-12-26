@@ -62,7 +62,7 @@ the `workspace` check from GitHub Actions (integration 15368), with strict updat
 Hooks alone cannot protect `main`. The bounded history review is recorded in #91;
 it is not a comprehensive security guarantee.
 
-Core, browser and GSAP are public on npm at experimental `0.1.0-alpha.0`;
+Core, browser and GSAP are public on npm at `1.0.0-beta.0`;
 other workspaces stay private. Future publication requires separate approval.
 The [exact-artifact release gates](../RELEASING.md) still apply.
 Future PRs add squash commits; do not keep rewriting public history into one commit.

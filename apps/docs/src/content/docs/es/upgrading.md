@@ -3,8 +3,9 @@ title: "Actualización"
 description: "Actualiza paquetes compatibles y revisa las notas de migración."
 ---
 
-La versión experimental `%DOMFX_BROWSER_VERSION%` está disponible en npm.
-Consulta las versiones exactas en la [guía de instalación](/docs/es/installation).
+`%DOMFX_BROWSER_VERSION%` está en npm. La API pública está congelada: durante la
+beta solo cambia para corregir un defecto del contrato. Consulta las versiones
+exactas en la [guía de instalación](/docs/es/installation).
 
 <span id="upgrade-compatible-packages"></span>
 
@@ -65,7 +66,8 @@ cambios.
 Durante la beta, la API congelada solo cambia para corregir un defecto del
 contrato. Cada cambio de este tipo incluye una nota de migración y, cuando sea
 posible, una obsolescencia previa. Desde `1.0.0`, los cambios incompatibles solo
-llegan en una versión mayor.
+llegan en una versión mayor. `1.0.0` llegará cuando integraciones reales y una
+prueba en Windows respalden la beta.
 
 Una API obsoleta se marca con `@deprecated`, así que los editores la muestran
 tachada, y aparece con su sustituta en el registro de cambios y en esta página.
@@ -97,7 +99,7 @@ JavaScript y no superan la comprobación de tipos en TypeScript.
 
 ## Tamaño relativo del efecto
 
-El tamaño relativo está disponible en `0.1.0-alpha.2`. Elige los campos de la [referencia de tu efecto](/docs/es/api/effects). Omitirlos conserva la apariencia
+El tamaño relativo está disponible desde `0.1.0-alpha.2`. Elige los campos de la [referencia de tu efecto](/docs/es/api/effects). Omitirlos conserva la apariencia
 predeterminada.
 En las opciones emparejadas, la que omitas vale cero.
 

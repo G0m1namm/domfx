@@ -1,17 +1,19 @@
 ---
 title: "Instalación"
-description: "Instala la versión alfa experimental desde npm."
+description: "Instala la beta desde npm."
 ---
 
 Usa Node 22.22.3, pnpm 11.5.0 y un [navegador con WebGPU](/docs/es/support).
-Esta guía crea una pequeña aplicación con Vite y la versión experimental
-`%DOMFX_BROWSER_VERSION%`. La API puede cambiar.
+Esta guía crea una pequeña aplicación con Vite y `%DOMFX_BROWSER_VERSION%`.
+La API pública está congelada: durante la beta solo cambia para corregir un
+defecto del contrato. Consulta [Actualización](/docs/es/upgrading).
 
 <span id="build-verified-artifacts"></span>
 <span id="genera-artefactos-verificados"></span>
 <span id="install-the-alpha"></span>
+<span id="instala-la-versión-alfa"></span>
 
-## Instala la versión alfa
+## Instala domfx
 
 Si ya tienes una aplicación:
 
@@ -21,8 +23,7 @@ Si ya tienes una aplicación:
 
 Core se instala automáticamente. GSAP es opcional. Usa la misma versión de todos los
 paquetes `@domfx`, fija versiones exactas y conserva el archivo de bloqueo de
-dependencias; la API es experimental aunque la etiqueta
-`latest` de npm apunte a ella.
+dependencias.
 
 <span id="create-your-preview-app"></span>
 

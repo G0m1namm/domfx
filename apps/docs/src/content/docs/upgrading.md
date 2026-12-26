@@ -3,8 +3,9 @@ title: "Upgrading"
 description: "Update compatible packages and check migration notes."
 ---
 
-The experimental `%DOMFX_BROWSER_VERSION%` release is available on npm.
-See the [installation guide](/docs/installation) for exact versions.
+`%DOMFX_BROWSER_VERSION%` is on npm. The public API is frozen: during beta it
+changes only to fix a defect in the contract. See the
+[installation guide](/docs/installation) for exact versions.
 
 ## Upgrade compatible packages
 
@@ -50,7 +51,8 @@ an effect's Default appearance are called out in the changelog.
 
 During beta, the frozen API changes only to fix a defect found in the contract.
 Each such change has a migration note and, where practical, a deprecation first.
-From `1.0.0`, breaking changes ship only in a major release.
+From `1.0.0`, breaking changes ship only in a major release. `1.0.0` follows
+once real integrations and a Windows run back the beta.
 
 A deprecated API is marked `@deprecated`, so editors show it struck through, and
 is listed with its replacement in the changelog and on this page. It keeps working
@@ -77,7 +79,7 @@ fail type checking in TypeScript.
 
 ## Relative effect sizing
 
-Relative sizing is available in `0.1.0-alpha.2`. Choose the fields in your [effect's reference](/docs/api/effects). Omitting them keeps the
+Relative sizing is available since `0.1.0-alpha.2`. Choose the fields in your [effect's reference](/docs/api/effects). Omitting them keeps the
 Default appearance.
 For paired options, an omitted partner is zero.
 

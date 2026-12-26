@@ -1,7 +1,7 @@
 # Releases
 
 The first alpha uses Changesets, a reviewed release PR and manual publication of
-verified tarballs. The three libraries are published as experimental `0.1.0-alpha.2`. All other workspaces remain private. From
+verified tarballs. The three libraries are published as `1.0.0-beta.0`. All other workspaces remain private. From
 `1.0.0-beta.0`, releases are staged from CI with provenance; see
 [hosted staging](#hosted-staging-with-provenance).
 Repository visibility and npm publication are separate maintainer actions.

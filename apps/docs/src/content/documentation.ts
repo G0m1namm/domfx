@@ -29,7 +29,7 @@ export const documentation = [
     slug: 'installation',
     title: 'Installation',
     group: 'Getting started',
-    description: 'Install the experimental alpha from npm.',
+    description: 'Install the beta from npm.',
   },
   {
     slug: 'standalone',
@@ -123,7 +123,7 @@ const authoredSpanish = {
   },
   installation: {
     title: 'Instalación',
-    description: 'Instala la versión alfa experimental desde npm.',
+    description: 'Instala la beta desde npm.',
   },
   standalone: {
     title: 'Uso independiente',

@@ -2,7 +2,7 @@
 
 GPU edge effects for live DOM elements. Choose from 21 effects, including Electricity, Frost, Fire, Slime, Burned paper, Kinetic bloom and geometric patterns. Animate automatically or control time and intensity with your code or GSAP.
 
-The experimental alpha, `0.1.0-alpha.2`, is available on npm. The API may change.
+`1.0.0-beta.0` is on npm. The public API is frozen: during beta it changes only to fix a defect in the contract. See [Upgrading](https://domfx.dev/docs/upgrading/).
 
 Explore the [website and documentation](https://domfx.dev).
 

@@ -1,8 +1,8 @@
 # Consumer quickstart
 
 Add animated flames to a real button. Its click handler keeps working even when
-WebGPU is unavailable or reduced motion prevents the decoration. domfx is
-experimental; the API may change.
+WebGPU is unavailable or reduced motion prevents the decoration. domfx is in
+beta: the public API is frozen and changes only to fix a defect in the contract.
 
 Use Node 22.22.3, pnpm 11.5.0 and a [WebGPU-capable browser](https://domfx.dev/docs/support/).
 For the same walkthrough in Spanish, see [Instalación](https://domfx.dev/docs/es/installation/)
@@ -33,7 +33,7 @@ Run `mkdir my-domfx-preview`, then `cd my-domfx-preview`. Save this as `package.
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
-    "@domfx/browser": "0.1.0-alpha.2"
+    "@domfx/browser": "1.0.0-beta.0"
   },
   "devDependencies": { "typescript": "5.9.3", "vite": "7.3.7" }
 }
@@ -154,7 +154,7 @@ container and animates effect time and intensity with a timeline you own.
 The guide includes seeking, reverse playback and cleanup during setup.
 
 Native property tweens need only GSAP and `@domfx/browser`. Install
-`@domfx/gsap@0.1.0-alpha.2` only if you need its
+`@domfx/gsap@1.0.0-beta.0` only if you need its
 [optional snapshot helpers](https://domfx.dev/docs/api/gsap/#snapshot-bindings).
 A borrowed timeline stays with its owner; remove only your own child tweens.
 
@@ -176,7 +176,7 @@ limits and [the API](https://domfx.dev/docs/api/) for placement and capture rest
 
 ### Target-relative extent
 
-These additive options are available in `0.1.0-alpha.2`.
+These additive options are available since `0.1.0-alpha.2`.
 
 Use `flameReach: 0.1` instead of `flameHeight` for creation-only reach of 10% of
 the untransformed target border-box height. In this mode intensity changes strength

@@ -7,7 +7,7 @@ domfx adds GPU edge effects to the visible shape of a DOM element. Your text
 stays selectable, your buttons keep their handlers, and your links keep working.
 The effect lives in a separate canvas alongside the original content.
 
-> domfx is experimental. Version `%DOMFX_BROWSER_VERSION%` is available on npm.
+> `%DOMFX_BROWSER_VERSION%` is on npm. The public API is frozen: during beta it changes only to fix a defect in the contract. See [Upgrading](/docs/upgrading).
 > Start with the [installation guide](/docs/installation).
 
 ## Start with your element
@@ -22,7 +22,7 @@ build a complete app: a button with flames and a working click counter.
 ## Start with GSAP
 
 If you already use GSAP, follow the [complete GSAP recipe](/docs/gsap): attach an effect
-to the same button, animate it with your own timeline, seek, reverse and clean up. [Install the alpha](/docs/installation) first.
+to the same button, animate it with your own timeline, seek, reverse and clean up. [Install domfx](/docs/installation) first.
 
 ## Control animation
 
